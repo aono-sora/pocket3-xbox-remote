@@ -86,7 +86,7 @@ arduino-cli upload --fqbn esp32:esp32:esp32s3:FlashSize=8M,CDCOnBoot=cdc -p /dev
 
 作った人: あおのそら(@aono_sora)
 
-本ファームウェアは、Claude Code(Anthropic社のAIコーディングツール)を使って作成しました。
+本ファームウェアは、Codex（OpenAI）とClaude Code（Anthropic）を使って作成しました。
 
 権利者の方で、公開すべきでないものがあるとお考えの場合は、Issue でお知らせください。
 
@@ -105,5 +105,5 @@ Xbox 接続部分は [esp32-xbox-ble](https://github.com/CaptCanadaMan/esp32-xbo
 - **Build:** Arduino-ESP32 core 3.3.x, NimBLE-Arduino 2.5.0, ESP32S3 Dev Module, 8 MB flash, USB CDC on boot.
 - **Status LED (GPIO48):** blue = finding the camera, fast blue = approve pairing on the camera, yellow = joining Wi-Fi, purple = no controller, green = ready, red = recording.
 - **Disclaimer:** Unofficial; not affiliated with or endorsed by DJI or Microsoft. Based on community reverse engineering; may break with camera firmware updates. No warranty.
-- **Author:** Created by あおのそら (@aono_sora), with Claude Code (Anthropic's AI coding tool).
+- **Author:** Created by あおのそら (@aono_sora), with Codex (OpenAI) and Claude Code (Anthropic).
 - **License:** MIT. Third-party notices in [THIRD_PARTY.md](THIRD_PARTY.md).
