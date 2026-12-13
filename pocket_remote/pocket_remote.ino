@@ -5,6 +5,7 @@
 #include <esp_system.h>
 #include <esp_wifi.h>
 #include <esp_mac.h>
+#include <esp_task_wdt.h>
 
 static xbox_source::ControllerSource xbox;
 static WiFiUDP udp;
@@ -154,6 +155,7 @@ static bool pump(unsigned duration, uint8_t expected = 0xff) {
     bool found = false;
     uint32_t start = millis();
     while (millis() - start < duration) {
+        feedLoopWDT();
         found |= receive(expected);
         xbox.update();
         pocket_ble::update(false);
@@ -175,6 +177,9 @@ static void heartbeat() {
 static bool reassociate;
 static bool useRandomMac;
 static uint8_t failedAttempts;
+// What the last failed attempt saw: the camera AP was not on the air,
+// or Wi-Fi joined but the camera did not answer yet (it is still booting).
+static bool lastApMissing, lastReachedCamera;
 static uint32_t wakeRequestedAt;
 
 static void requestWake(const char *why) {
@@ -251,12 +256,15 @@ static bool associate(const String &ssid, const String &password) {
         useRandomMac=true;
         Serial.println("[camera] AP holds the old association; next attempt uses a random MAC");
     }
+    lastApMissing=!visible;
     if (!visible) requestWake("ap-not-found");
     return false;
 }
 
 static bool connectCamera(const String &ssid, const String &password) {
+    lastApMissing=lastReachedCamera=false;
     if (!associate(ssid,password)) return false;
+    lastReachedCamera=true;
     Serial.printf("[camera] Wi-Fi associated rssi=%d\n",WiFi.RSSI());
     WiFiClient tcp;
     bool tcpOK = tcp.connect(camera,7001,1500);
@@ -424,6 +432,21 @@ static bool haveName;
 void setup() {
     Serial.begin(115200);
     Serial.setTimeout(100);
+    // If the main loop stops making progress (for example the BLE stack
+    // stalls after every device is power-cycled together), restart the
+    // board instead of hanging. The longest normal blocking step is a
+    // Wi-Fi association of about 15 s, which feeds the watchdog in pump().
+    {
+        esp_reset_reason_t why=esp_reset_reason();
+        if (why==ESP_RST_TASK_WDT || why==ESP_RST_INT_WDT || why==ESP_RST_WDT)
+            Serial.println("[boot] restarted by the watchdog after a stall");
+        esp_task_wdt_config_t wdt={};
+        wdt.timeout_ms=30000;
+        wdt.idle_core_mask=0;
+        wdt.trigger_panic=true;
+        esp_task_wdt_reconfigure(&wdt);
+        enableLoopWDT();
+    }
     WiFi.persistent(false);
     WiFi.onEvent([](arduino_event_id_t event, arduino_event_info_t info) {
         if (event == ARDUINO_EVENT_WIFI_STA_DISCONNECTED)
@@ -553,13 +576,16 @@ void loop() {
                 // still trying to connect when the next attempt starts.
                 shutdownWiFi();
                 if (failedAttempts<255) ++failedAttempts;
-                if (failedAttempts%3==0 && pocket_ble::connected()) {
+                if (lastApMissing && failedAttempts%3==0 && pocket_ble::connected()) {
                     // A fresh BLE session is what brings the camera AP back
                     // after a reboot; do the same here.
                     pocket_ble::reconnect();
                 } else if (failedAttempts>=2) requestWake("session-failed");
                 // Back off after repeated failures so the AP can drop stale state.
-                uint32_t wait=failedAttempts<3 ? 2500 : failedAttempts<6 ? 8000 : 20000;
+                // A camera that answers on Wi-Fi but not yet on the gimbal
+                // channel is usually still starting up: keep retrying briskly.
+                uint32_t wait=lastReachedCamera && failedAttempts<12 ? 2500
+                    : failedAttempts<3 ? 2500 : failedAttempts<6 ? 8000 : 20000;
                 Serial.printf("[camera] retry %u in %lu ms\n",failedAttempts,(unsigned long)wait);
                 retryAt=millis()+wait;
             }
