@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket 3 リモコン操作ガイド</title>
+<meta name="claude:search" content="Xboxコントローラーと小さな基板で、Osmo Pocket 3のジンバルとズーム、録画を操作するための説明書です。コントローラーの図に各ボタンの役割を書き込み、基板のLEDの色の意味、起動の手順、カメラやコントローラーの切り替え方、困ったときの対処をまとめています。取扱説明書、操作マニュアル、クイックガイドにあたります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101215);--ink:light-dark(#16191d,#eef1f4);--sub:light-dark(#555c66,#a9b0ba);--line:light-dark(#dde1e6,#2a2f36);--deep:#14171b;--deep2:#1f242b;--acc:#ff7a1a;--card:light-dark(#f4f6f8,#181c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;font-weight:900}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 14px;font-weight:900}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.hero{background:var(--deep);color:#eef1f4}
+.hero p{color:#b8c0ca}
+.lead{font-size:17px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;margin-top:18px;padding-bottom:4px}
+nav a{flex:none;color:#eef1f4;text-decoration:none;border:1px solid #3a414a;border-radius:999px;padding:8px 14px;font-size:14px}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);outline:none}
+.pad{margin-top:22px}
+.pad svg{display:block;width:100%;min-width:560px;height:auto}
+.pad text{font-family:inherit}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 26px;margin-top:8px}
+.key{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.key b{display:inline-block;min-width:64px;font-size:14px;padding:3px 8px;border-radius:6px;background:var(--deep2);color:#fff;text-align:center}
+.key span{font-size:15px}
+.leds{display:grid;gap:0;margin-top:6px}
+.led{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.dot{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 3px var(--card),0 0 14px var(--c);background:var(--c)}
+.dot.blink{animation:bl 1s steps(1) infinite}.dot.fast{animation:bl .3s steps(1) infinite}
+@keyframes bl{50%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.dot.blink,.dot.fast{animation:none}}
+.led strong{font-size:16px}
+.led span{color:var(--sub);font-size:15px}
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;margin:8px 0 0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#111;font-weight:900;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 48px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:18px;border-radius:4px;background:var(--acc)}
+.bar em{font-style:normal;text-align:right;font-weight:700}
+.alt{background:var(--card)}
+.note{font-size:14px;color:var(--sub)}
+.warn{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+ul{padding-left:1.2em;margin:6px 0 12px}li{margin:4px 0}
+.foot{background:var(--deep);color:#b8c0ca;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Pocket 3 リモコン操作ガイド</h1>
+<p class="lead">Xboxコントローラーで、Osmo Pocket 3の向き・ズーム・録画を操作します。基板をUSB電源につなぐと、約40秒で操作できるようになり、基板のLEDが緑に点灯します。</p>
+<nav class="scroll" aria-label="目次">
+<a href="#buttons">ボタンの役割</a><a href="#led">LEDの色</a><a href="#start">使い始める</a><a href="#speed">速さとデッドエリア</a><a href="#camera">カメラを替える</a><a href="#controller">コントローラーを替える</a><a href="#trouble">困ったとき</a>
+</nav>
+
+<div class="pad scroll" id="buttons">
+<svg viewBox="0 0 960 560" role="img" aria-label="Xboxコントローラーの各ボタンの役割を示した図">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414b"/><stop offset="1" stop-color="#22272e"/></linearGradient>
+<linearGradient id="trig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a525d"/><stop offset="1" stop-color="#2b3138"/></linearGradient>
+</defs>
+<!-- shadow -->
+<ellipse cx="480" cy="470" rx="250" ry="22" fill="#000" opacity=".35"/>
+<!-- triggers and bumpers -->
+<path d="M300 132 q10-40 70-42 l20 0 q12 2 10 22 l-6 24 z" fill="url(#trig)"/>
+<path d="M660 132 q-10-40-70-42 l-20 0 q-12 2-10 22 l6 24 z" fill="url(#trig)"/>
+<path d="M282 160 q30-34 120-26 l-6 22 q-70-6-110 16 z" fill="#566070"/>
+<path d="M678 160 q-30-34-120-26 l6 22 q70-6 110 16 z" fill="#566070"/>
+<!-- body -->
+<path d="M480 150 C560 150 610 140 660 160 C730 186 768 300 790 380 C808 446 770 478 728 462 C690 448 660 404 628 372 C600 346 560 340 480 340 C400 340 360 346 332 372 C300 404 270 448 232 462 C190 478 152 446 170 380 C192 300 230 186 300 160 C350 140 400 150 480 150 Z" fill="url(#body)"/>
+<path d="M300 164 C350 146 400 156 480 156 C560 156 610 146 660 164" fill="none" stroke="#6b7480" stroke-width="2" opacity=".7"/>
+<!-- left stick -->
+<circle cx="330" cy="230" r="44" fill="#1a1e23"/><circle cx="330" cy="230" r="32" fill="#2f353d" stroke="#5a636e" stroke-width="2"/><circle cx="330" cy="230" r="20" fill="#262b31"/>
+<!-- dpad -->
+<g transform="translate(400 312)"><rect x="-38" y="-38" width="76" height="76" rx="38" fill="#1a1e23"/><path d="M-10 -28 h20 v18 h18 v20 h-18 v18 h-20 v-18 h-18 v-20 h18 z" fill="#3a414b" stroke="#5a636e"/><path d="M0 -24 l6 8 h-12 z M0 24 l6 -8 h-12 z" fill="var(--acc)"/></g>
+<!-- right stick -->
+<circle cx="560" cy="312" r="40" fill="#1a1e23"/><circle cx="560" cy="312" r="28" fill="#2f353d" stroke="#5a636e" stroke-width="2"/>
+<!-- face buttons -->
+<g font-size="18" font-weight="900" text-anchor="middle">
+<circle cx="630" cy="190" r="18" fill="#c9a227"/><text x="630" y="196" fill="#1a1a1a">Y</text>
+<circle cx="596" cy="226" r="18" fill="#2f6fd6"/><text x="596" y="232" fill="#fff">X</text>
+<circle cx="664" cy="226" r="18" fill="#c8323c"/><text x="664" y="232" fill="#fff">B</text>
+<circle cx="630" cy="262" r="18" fill="#3a9a4a"/><text x="630" y="268" fill="#fff">A</text>
+</g>
+<!-- view menu xbox -->
+<circle cx="480" cy="196" r="22" fill="#dfe4ea"/><circle cx="480" cy="196" r="14" fill="none" stroke="#22272e" stroke-width="3"/>
+<rect x="424" y="230" width="20" height="14" rx="7" fill="#c9ced6"/><rect x="516" y="230" width="20" height="14" rx="7" fill="#c9ced6"/>
+
+<!-- callouts -->
+<g fill="none" stroke="#8b95a1" stroke-width="1.5">
+<path d="M330 230 L190 230 L150 230"/>
+<path d="M400 290 L230 330 L150 330"/>
+<path d="M340 150 L250 70 L150 70"/>
+<path d="M350 100 L290 30 L150 30"/>
+<path d="M434 237 L400 400 L150 400"/>
+<path d="M620 100 L670 30 L810 30"/>
+<path d="M610 150 L710 70 L810 70"/>
+<path d="M630 190 L740 150 L810 150"/>
+<path d="M664 226 L760 220 L810 220"/>
+<path d="M596 226 L700 290 L810 290"/>
+<path d="M480 174 L480 56"/>
+<path d="M526 237 L560 400 L810 400"/>
+</g>
+<g fill="#eef1f4" font-size="17">
+<text x="20" y="226" font-weight="700">左スティック</text><text x="20" y="248" fill="#b8c0ca" font-size="15">向き（パン・チルト）</text>
+<text x="20" y="326" font-weight="700">十字キー 上/下</text><text x="20" y="348" fill="#b8c0ca" font-size="15">チルトのデッドエリア</text>
+<text x="20" y="66" font-weight="700">LB / RB</text><text x="20" y="88" fill="#b8c0ca" font-size="15">速さ 下げる / 上げる</text>
+<text x="20" y="26" font-weight="700">LT / RT</text><text x="20" y="48" fill="#b8c0ca" font-size="15">ズーム アウト / イン</text>
+<text x="20" y="396" font-weight="700">View ＋ Menu</text><text x="20" y="418" fill="#b8c0ca" font-size="15">3秒同時押しでカメラ切替</text>
+<text x="816" y="26" font-weight="700">RT</text><text x="816" y="48" fill="#b8c0ca" font-size="15">ズームイン</text>
+<text x="816" y="66" font-weight="700">RB</text><text x="816" y="88" fill="#b8c0ca" font-size="15">速さを上げる</text>
+<text x="816" y="146" font-weight="700">Y</text><text x="816" y="168" fill="#b8c0ca" font-size="15">正面へ戻す</text>
+<text x="816" y="216" font-weight="700">B</text><text x="816" y="238" fill="#b8c0ca" font-size="15">録画 開始/停止</text>
+<text x="816" y="286" font-weight="700">X</text><text x="816" y="308" fill="#b8c0ca" font-size="15">自撮り/前向き</text>
+<text x="480" y="24" font-weight="700" text-anchor="middle">Xboxボタン</text><text x="480" y="46" fill="#b8c0ca" font-size="15" text-anchor="middle">押すと即停止</text>
+<text x="816" y="396" font-weight="700">Menu</text><text x="816" y="418" fill="#b8c0ca" font-size="15">View と同時押し</text>
+</g>
+<text x="560" y="372" fill="#8b95a1" font-size="14" text-anchor="middle">右スティック・Aは未使用</text>
+</svg>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>ボタンの役割</h2>
+<div class="keys">
+<div class="key"><b>左スティック</b><span>倒した方向にカメラが向きを変えます。倒す量で速さが変わり、離すと止まります。</span></div>
+<div class="key"><b>LB / RB</b><span>速さを4段階で切り替えます。LBで1段下げ、RBで1段上げます。起動時は2段目です。</span></div>
+<div class="key"><b>LT / RT</b><span>LTでズームアウト、RTでズームインします。深く押すほど速く、離すと止まります。</span></div>
+<div class="key"><b>B</b><span>録画を開始・停止します。カメラの状態が落ち着いていないときは受け付けません。</span></div>
+<div class="key"><b>Y</b><span>ジンバルを正面に戻します。戻っている約2秒間は、スティック操作を受け付けません。</span></div>
+<div class="key"><b>X</b><span>自撮り向きと前向きを切り替えます。</span></div>
+<div class="key"><b>十字キー 上/下</b><span>チルトのデッドエリアを off・1・2 で切り替えます。上で広く、下で狭くなります。起動時は1です。</span></div>
+<div class="key"><b>Xbox</b><span>押した瞬間に回転が止まります。ボタンを離し、スティックを中央に戻すと再び操作できます。</span></div>
+<div class="key"><b>View＋Menu</b><span>3秒同時に押し続けると、使うPocket 3を切り替えます（下の「カメラを替える」）。</span></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="led">
+<div class="wrap">
+<h2>LEDの色で接続状態がわかります</h2>
+<p>基板のフルカラーLEDが、今どこまで接続できているかを示します。緑になれば操作できます。</p>
+<div class="leds" id="ledList"></div>
+<p class="note">LEDは基板のGPIO48につながるフルカラーLEDを使っています。色は控えめな明るさです。</p>
+</div>
+</section>
+
+<section class="band" id="start">
+<div class="wrap two">
+<div>
+<h2>使い始める</h2>
+<ol class="steps">
+<li><div>Pocket 3の電源を入れます。録画は止めておきます。</div></li>
+<li><div>Xboxコントローラーの電源を入れます（Xboxボタンを押す）。</div></li>
+<li><div>基板をUSB電源（充電器やモバイルバッテリー）につなぎます。LEDが青く点滅し、Pocket 3を探し始めます。</div></li>
+<li><div>LEDが黄色の点滅に変わり、約40秒で緑の点灯になります。これで操作できます。</div></li>
+</ol>
+<p class="note pad">順番が前後しても、それぞれ自動でつながります。Macは不要です。</p>
+</div>
+<div>
+<h2>止め方</h2>
+<ul>
+<li>スティックを離す：その場で止まります。速い段では数度だけ惰性で回ります。</li>
+<li>Xboxボタンを押す：すぐ止まります。コントローラーの電源を切るときも、押した時点で止まります。</li>
+<li>コントローラーとの接続が切れた：約1.2秒後に止まり、その後も停止の指示を送り続けます。</li>
+</ul>
+<div class="warn">カメラとの通信が途切れたときは自動でつなぎ直します。LEDが黄色の点滅に戻り、つながると緑に戻ります。Wi-Fiに3回続けてつながらないときは、Pocket 3とのBluetoothも自動でつなぎ直します。</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="speed">
+<div class="wrap two">
+<div>
+<h2>4段階の速さ</h2>
+<p>スティックをいっぱいに倒したときの、ズーム1倍での速さです。ズームインするとカメラ側で遅くなり、最大ズームでは約4分の1になります。</p>
+<div class="bars" id="speedBars"></div>
+</div>
+<div>
+<h2>チルトのデッドエリア</h2>
+<p>横に振っている最中に上下がぶれないよう、上下方向だけ中央の効かない範囲を広げています。横に倒すほど広がります。</p>
+<div class="bars" id="deadBars"></div>
+<p class="note pad">数字はスティックを倒しきった量を1としたときの割合です。</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="camera">
+<div class="wrap two">
+<div>
+<h2>カメラを替える</h2>
+<p>基板は最後に使ったPocket 3を覚えていて、起動してから8秒間はそのカメラを優先します。見つからなければ、近くのPocket 3にどれでもつなぎます。</p>
+<ol class="steps">
+<li><div>新しく使うPocket 3の電源を入れます。</div></li>
+<li><div>コントローラーの <strong>View と Menu を3秒同時に</strong>押し続けます。LEDが白く光り、操作が止まります。</div></li>
+<li><div>前のカメラは60秒間候補から外され、別のPocket 3を探してつなぎます。</div></li>
+<li><div>初めてつなぐカメラでは、Pocket 3の画面にペアリングの確認が出ます。承認してください。待っている間、LEDは青で速く点滅します（60秒まで待ちます）。</div></li>
+</ol>
+<p class="note pad">60秒以内にほかのPocket 3が見つからなければ、元のカメラにつなぎ直し、約1分でLEDが緑に戻ります。カメラが1台だけのときに試しても、この動きになります。</p>
+</div>
+<div id="controller">
+<h2>コントローラーを替える</h2>
+<p>Xbox Wireless Controller（Bluetooth LE対応のXbox Series X|S用など）なら、どれでも使えます。</p>
+<ol class="steps">
+<li><div>今のコントローラーの電源を切ります（Xboxボタンを長押し）。LEDは紫の点滅になります。</div></li>
+<li><div>新しいコントローラーの電源を入れ、上部のペアリングボタンを長押しします。Xboxボタンが速く点滅します。</div></li>
+<li><div>基板が自動でペアリングしてつなぎます。LEDが緑に戻れば完了です。</div></li>
+</ol>
+<p class="note pad">一度つないだコントローラーは、電源を入れるだけで再接続します。PS5のコントローラーなど、Bluetooth Classicで接続するものは使えません。</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="trouble">
+<div class="wrap">
+<h2>困ったとき</h2>
+<div class="keys" id="faq"></div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<p>確認済み（2026年12月13日）：操作可能時のLEDの緑の点灯、View＋Menuで切り替えたあと元のカメラに戻ること。まだ実機で試していないもの：別のPocket 3との初回ペアリング、別のコントローラーへの切り替え、緑以外のLEDの色。</p>
+<p>Wi-Fiのパスワードはカメラから毎回受け取り、基板のメモリにだけ置きます。保存も表示もしません。</p>
+</div>
+</footer>
+
+<script>
+{
+const leds=[
+ ['#3a6cff','slow','青・ゆっくり点滅','Pocket 3を探している、またはBluetoothで接続中'],
+ ['#3a6cff','fast','青・速い点滅','Pocket 3の画面でペアリングを承認してください'],
+ ['#ffc21a','slow','黄・点滅','カメラのWi-Fiに接続中（通信が切れたときのつなぎ直しも）'],
+ ['#a64dff','slow','紫・点滅','カメラは準備完了。コントローラーがつながっていません'],
+ ['#22c55e','','緑・点灯','準備完了。操作できます'],
+ ['#ff3b30','','赤・点灯','カメラが録画中'],
+ ['#f2f2f2','','白・1秒点灯','View＋Menuのカメラ切り替えを受け付けた'],
+];
+document.getElementById('ledList').innerHTML=leds.map(([c,m,t,d])=>`<div class="led"><i class="dot ${m==='slow'?'blink':m==='fast'?'fast':''}" style="--c:${c}"></i><strong>${t}</strong><span>${d}</span></div>`).join('');
+
+const speeds=[['1段目',6],['2段目',15],['3段目',30],['4段目',55]];
+document.getElementById('speedBars').innerHTML=speeds.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/55*100}%"></i><em>${v}度/秒</em></div>`).join('');
+
+const dead=[['off',.15,.15],['1（起動時）',.20,.35],['2',.25,.45]];
+document.getElementById('deadBars').innerHTML=dead.map(([n,a,b])=>`<div class="bar"><span>${n}</span><i style="width:${b/.45*100}%;background:linear-gradient(90deg,var(--acc) ${a/b*100}%,color-mix(in srgb,var(--acc) 40%,transparent) 0)"></i><em>${a.toFixed(2)}→${b.toFixed(2)}</em></div>`).join('')+'<p class="note">濃い部分が中央での範囲、薄い部分が横いっぱいに倒したときに広がる分です。</p>';
+
+const faq=[
+ ['LEDが青の点滅のまま','Pocket 3の電源が入っているか確かめます。ほかの機器（スマートフォンのアプリなど）がPocket 3にBluetoothでつながっていると、つなげないことがあります。'],
+ ['LEDが黄色の点滅のまま','基板は自動で何度もつなぎ直し、3回続けて失敗するとBluetoothからつなぎ直します。数分たっても緑にならなければ、基板のUSB電源を抜き差しするか、Pocket 3の電源を入れ直してください。録画中のときは録画を止めます。'],
+ ['LEDが紫の点滅','コントローラーの電源を入れます。つながらなければ、ペアリングボタンを長押しします。'],
+ ['スティックを倒しても動かない','Yの直後や、Xboxボタンを押した後は、スティックを一度中央に戻すと動くようになります。'],
+ ['違うカメラにつながった','View＋Menuを3秒押して、使いたいカメラに切り替えます。使わないカメラの電源を切っておくと確実です。'],
+ ['LEDが点かない','基板にUSB電源が届いているか確かめます。LEDが点かなくても、操作には影響しません。'],
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<div class="key" style="grid-template-columns:1fr"><span><strong>${q}</strong><br>${a}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

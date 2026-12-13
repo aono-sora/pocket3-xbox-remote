@@ -1,0 +1,13 @@
+# Build output
+build/
+*.bin
+*.elf
+*.map
+
+# Serial logs can contain device MAC addresses and network names
+*.log
+
+# Local backups and editor files
+pre-*
+.DS_Store
+.vscode/
